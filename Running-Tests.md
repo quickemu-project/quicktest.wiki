@@ -1,4 +1,4 @@
-# Running tests
+# Running Tests
 
 ## List available tests
 
