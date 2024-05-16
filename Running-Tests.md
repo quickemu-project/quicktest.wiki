@@ -35,6 +35,14 @@ The same test name is also available for other flavours and releases. To overrid
 
 `quicktest test_install_entire_disk_with_defaults ubuntu-mate daily-live`
 
+## Running on a server
+
+By default Quicktest is expected to run on a laptop or desktop of an enthusiast QA contributor. As such it does things like send desktop notifications, and open the results in the desktop file manager. These are less sensible on a remote headless server. So these options can be switched off.
+
+For example:
+
+`QUICKEMU_DISPLAY=none QT_OPEN_RESULTS=false QT_NOTIFY=false ./quicktest test_boot_to_login alpine v3.19`
+
 ## Options
 
 Quicktest features a number of settings which can be changed either by editing the source, or preferably, by setting appropriate environment variables.
