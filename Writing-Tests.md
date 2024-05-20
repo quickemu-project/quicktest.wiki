@@ -42,3 +42,38 @@ TESSERACT_LANG=fra ./quicktest test_no_test_gather_screenshots_and_text_only
 Go through a normal install, remembering to press `[RETURN]` in the `quicktest` instance that launched the VM.
 
 The results folder will have a sequence of `screenshot_nnnn_no_test.ppm` images and their respective OCR text files in the same folder. These can be used to figure out what Tesseract can 'see' on the screen.
+
+## Required functions
+
+Every test should have a `test_setup` function, and a `test_description` function. The `test_description` function typically contains some text output describing what the expectations of the test are. It should be called at the bottom of the test.
+
+Here's an example bare bones test called `test_name_of_test`.
+
+```bash
+# This is a bare-bones empty test
+
+function test_description() {
+    cat << EOF
+This is a bare-bones empty test
+A long description would go here.
+- Steps
+- etc
+EOF
+}
+
+function test_setup() {
+    QT_KEEP_SCREENSHOTS=true
+    QT_KEEP_TESSERACT_TEXT=true
+    TESSERACT_LANG="eng"
+}
+
+function test_do_something_useful() {
+    # Here we would perform a useful test
+}
+
+function test_name_of_test() {
+    test_do_something_useful
+}
+
+test_description
+```
